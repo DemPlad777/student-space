@@ -18,10 +18,9 @@ jobs:
       - name: Init Capacitor & iOS
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/ios
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6
           npx cap init "Student Space" "com.student.space" --web-dir=www
-          npx cap add ios --no-sync
-          sed -i '' "s/platform :ios, '.*'/platform :ios, '16.0'/g" ios/App/Podfile
+          npx cap add ios
           npx cap sync ios
 
       - name: Build Unsigned App
